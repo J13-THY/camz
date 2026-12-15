@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Birdview Technologies">
 <title>Aperture & Co. — Camera Store</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
@@ -119,7 +120,7 @@
 <!-- HEADER -->
 <header>
   <div class="header-top">
-    <a href="#" class="logo">
+    <a href="index.html" class="logo">
       <div class="logo-icon"></div>
       Aperture & Co.
     </a>
@@ -127,10 +128,10 @@
       <a href="#">Find a Store</a>
       <a href="#">Support</a>
       <a href="#">Track Order</a>
-      <a href="#" style="font-size:18px;">♡</a>
-      <a href="cart.html" class="cart-btn" id="cartBtn">Cart (<span id="cartCount" class="cart-count-dynamic">3</span>)</a>
+      <a href="#" style="font-size:18px;" aria-label="Wishlist">♡</a>
+      <a href="cart.html" class="cart-btn" id="cartBtn">Cart (<span id="cartCount" class="cart-count-dynamic">0</span>)</a>
       <!-- Hamburger (visible on mobile) -->
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" type="button" onclick="var n=document.getElementById('megaNav');var o=document.querySelector('.nav-overlay');n.classList.toggle('open');this.classList.toggle('active');if(o)o.classList.toggle('active');document.body.style.overflow=n.classList.contains('open')?'hidden':'';">
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" type="button" aria-controls="megaNav" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -507,10 +508,10 @@
         Aperture & Co.
       </a>
       <p>Your trusted source for cameras, lenses, and accessories. Serving photographers worldwide since 2004 with expert advice and premium gear.</p>
-      <div class="newsletter-form" id="newsletterForm">
-        <input type="email" id="newsletterInput" placeholder="Enter your email address">
+      <form class="newsletter-form" id="newsletterForm">
+        <input type="email" id="newsletterInput" placeholder="Enter your email address" aria-label="Email address">
         <button type="submit" id="newsletterBtn">Subscribe</button>
-      </div>
+      </form>
       <p class="newsletter-msg" id="newsletterMsg"></p>
       <div class="social-links">
         <a href="#" class="social-link" aria-label="Twitter/X">𝕏</a>
@@ -581,75 +582,6 @@
 
 
 <script src="script.js"></script>
-
-<script>
-(function(){
-  // Create overlay
-  var overlay = document.querySelector('.nav-overlay');
-  if (!overlay) {
-    overlay = document.createElement('div');
-    overlay.className = 'nav-overlay';
-    document.body.appendChild(overlay);
-  }
-
-  // Overlay click → close menu
-  overlay.addEventListener('click', function(){
-    var n = document.getElementById('megaNav');
-    var h = document.getElementById('hamburger');
-    if (n) { n.classList.remove('open'); }
-    if (h) { h.classList.remove('active'); }
-    overlay.classList.remove('active');
-    document.body.style.overflow = '';
-  });
-
-  // Escape key → close menu
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape') {
-      var n = document.getElementById('megaNav');
-      if (n && n.classList.contains('open')) {
-        n.classList.remove('open');
-        var h = document.getElementById('hamburger');
-        if (h) h.classList.remove('active');
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-      }
-    }
-  });
-
-  // Dropdown accordion on mobile
-  document.querySelectorAll('.dropdown-toggle').forEach(function(t){
-    t.addEventListener('click', function(e){
-      if (window.innerWidth <= 1024) {
-        e.preventDefault();
-        var p = t.closest('.dropdown-parent');
-        if (p) {
-          var was = p.classList.contains('dropdown-open');
-          var all = p.parentElement.querySelectorAll('.dropdown-parent');
-          all.forEach(function(s){ s.classList.remove('dropdown-open'); });
-          if (!was) p.classList.add('dropdown-open');
-        }
-      }
-    });
-  });
-
-  // Resize → close mobile menu when going desktop
-  var resizeTimer;
-  window.addEventListener('resize', function(){
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function(){
-      if (window.innerWidth > 1024) {
-        var n = document.getElementById('megaNav');
-        var h = document.getElementById('hamburger');
-        if (n) n.classList.remove('open');
-        if (h) h.classList.remove('active');
-        overlay.classList.remove('active');
-        document.body.style.overflow = '';
-        document.querySelectorAll('.dropdown-parent').forEach(function(p){ p.classList.remove('dropdown-open'); });
-      }
-    }, 150);
-  });
-})();
-</script>
 
 </body>
 </html>
