@@ -8,7 +8,9 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <link rel="stylesheet" href="style.css?v=2">
 
 <!-- Critical mobile menu styles — guaranteed to load -->
@@ -122,8 +124,8 @@
       <a href="#">Find a Store</a>
       <a href="#">Support</a>
       <a href="#">Track Order</a>
-      <a href="#" style="font-size:18px;">♡</a>
-      <a href="cart.html" class="cart-btn" id="cartBtn">Cart (<span id="cartCount" class="cart-count-dynamic">0</span>)</a>
+      <a href="#" style="font-size:18px;" aria-label="Wishlist"><i class="fa-regular fa-heart" aria-hidden="true"></i></a>
+      <a href="cart.html" class="cart-btn" id="cartBtn"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Cart (<span id="cartCount" class="cart-count-dynamic">0</span>)</a>
       <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" type="button">
         <span></span><span></span><span></span>
       </button>
@@ -133,7 +135,7 @@
   <nav class="mega-nav" id="megaNav">
     <ul class="nav-items">
       <li class="nav-item dropdown-parent">
-        <a href="#" class="nav-link dropdown-toggle">Cameras <span class="nav-arrow">▾</span></a>
+        <a href="#" class="nav-link dropdown-toggle">Cameras <i class="fa-solid fa-chevron-down nav-arrow" aria-hidden="true"></i></a>
         <div class="mega-dropdown">
           <div class="mega-col">
             <h4>By Type</h4>
@@ -170,7 +172,7 @@
         </div>
       </li>
       <li class="nav-item dropdown-parent">
-        <a href="#" class="nav-link dropdown-toggle">Lenses <span class="nav-arrow">▾</span></a>
+        <a href="#" class="nav-link dropdown-toggle">Lenses <i class="fa-solid fa-chevron-down nav-arrow" aria-hidden="true"></i></a>
         <div class="mega-dropdown">
           <div class="mega-col">
             <h4>Focal Length</h4>
@@ -205,7 +207,7 @@
         </div>
       </li>
       <li class="nav-item dropdown-parent">
-        <a href="#" class="nav-link dropdown-toggle">Accessories <span class="nav-arrow">▾</span></a>
+        <a href="#" class="nav-link dropdown-toggle">Accessories <i class="fa-solid fa-chevron-down nav-arrow" aria-hidden="true"></i></a>
         <div class="mega-dropdown">
           <div class="mega-col">
             <h4>Stabilization</h4>
@@ -236,7 +238,7 @@
         </div>
       </li>
       <li class="nav-item dropdown-parent">
-        <a href="#" class="nav-link dropdown-toggle">Lighting <span class="nav-arrow">▾</span></a>
+        <a href="#" class="nav-link dropdown-toggle">Lighting <i class="fa-solid fa-chevron-down nav-arrow" aria-hidden="true"></i></a>
         <div class="mega-dropdown" style="grid-template-columns: repeat(2,1fr); min-width: 420px;">
           <div class="mega-col">
             <h4>Studio</h4>
@@ -272,7 +274,7 @@
 
     <!-- Empty cart state -->
     <div class="cart-empty" id="cartEmpty">
-      <span class="cart-empty-icon">🛒</span>
+      <span class="cart-empty-icon"><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i></span>
       <h3>Your cart is empty</h3>
       <p>Looks like you haven't added anything yet. Explore our collection and find gear you'll love.</p>
       <a href="index.html" class="btn-primary" style="text-decoration:none;">Continue Shopping</a>
@@ -323,11 +325,11 @@
       </form>
       <p class="newsletter-msg" id="newsletterMsg"></p>
       <div class="social-links">
-        <a href="#" class="social-link" aria-label="Twitter/X">𝕏</a>
-        <a href="#" class="social-link" aria-label="LinkedIn">in</a>
-        <a href="#" class="social-link" aria-label="YouTube">▶</a>
-        <a href="#" class="social-link" aria-label="Instagram">📷</a>
-        <a href="#" class="social-link" aria-label="Facebook">𝔽</a>
+        <a href="#" class="social-link" aria-label="Twitter/X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+        <a href="#" class="social-link" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+        <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+        <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+        <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
       </div>
     </div>
 
@@ -386,7 +388,7 @@
 <div class="toast" id="toast"></div>
 
 <!-- BACK TO TOP -->
-<button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up" aria-hidden="true"></i></button>
 
 <script src="script.js"></script>
 </body>
